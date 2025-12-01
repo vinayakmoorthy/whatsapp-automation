@@ -1,0 +1,28 @@
+name: Daily WhatsApp Poll
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # Runs at 8:00 AM IST
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Run WhatsApp Poll Script
+        env:
+          TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          PHONE_ID: ${{ secrets.WHATSAPP_PHONE_ID }}
+          TO: ${{ secrets.WHATSAPP_TO }}
+        run: python whatsapp_poll.py
